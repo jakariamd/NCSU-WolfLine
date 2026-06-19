@@ -101,7 +101,6 @@ Live results depend on the current service period. Testing outside operating hou
 
 ## Publish to the Alexa Skill Store
 
-1. Replace `SUPPORT_EMAIL` in both files under `public/`.
 2. Host those static pages on a public HTTPS site, such as GitHub Pages, CloudFront/S3, or an existing website.
 3. Complete **Distribution** using `docs/store-listing.md`.
 4. Create original 108×108 and 512×512 PNG skill icons. Do not use NC State or Passio trademarks without permission.
