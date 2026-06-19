@@ -1,0 +1,185 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "wolfline bus",
+      "intents": [
+        {
+          "name": "NextBusIntent",
+          "slots": [
+            {
+              "name": "route",
+              "type": "WOLFLINE_ROUTE"
+            },
+            {
+              "name": "stop",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "when is the next bus at {stop}",
+            "when is route {route} at {stop}",
+            "when does route {route} arrive at {stop}",
+            "next route {route} bus at {stop}",
+            "next bus for {stop}",
+            "arrivals at {stop}",
+            "bus times at {stop}",
+            "how long until route {route} reaches {stop}",
+            "is route {route} coming to {stop}",
+            "find route {route} at {stop}",
+            "I need route {route} at {stop}",
+            "check {stop}"
+          ]
+        },
+        {
+          "name": "RoutesIntent",
+          "slots": [],
+          "samples": [
+            "what routes are running",
+            "list the routes",
+            "tell me the Wolfline routes",
+            "which buses are available",
+            "what are the active routes",
+            "route list"
+          ]
+        },
+        {
+          "name": "StopsForRouteIntent",
+          "slots": [
+            {
+              "name": "route",
+              "type": "WOLFLINE_ROUTE"
+            }
+          ],
+          "samples": [
+            "what stops are on route {route}",
+            "list stops for route {route}",
+            "where does route {route} stop",
+            "route {route} stops",
+            "tell me the stops on {route}"
+          ]
+        },
+        {
+          "name": "RouteStatusIntent",
+          "slots": [
+            {
+              "name": "route",
+              "type": "WOLFLINE_ROUTE"
+            }
+          ],
+          "samples": [
+            "is route {route} running",
+            "how many buses are on route {route}",
+            "check route {route}",
+            "route {route} status",
+            "are there buses on route {route}"
+          ]
+        },
+        {
+          "name": "AlertsIntent",
+          "slots": [],
+          "samples": [
+            "are there any alerts",
+            "Wolfline alerts",
+            "service alerts",
+            "are there delays",
+            "tell me about detours",
+            "is service disrupted"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        }
+      ],
+      "types": [
+        {
+          "name": "WOLFLINE_ROUTE",
+          "values": [
+            {
+              "name": {
+                "value": "20",
+                "synonyms": ["twenty", "route twenty"]
+              }
+            },
+            {
+              "name": {
+                "value": "30",
+                "synonyms": ["thirty", "route thirty"]
+              }
+            },
+            {
+              "name": {
+                "value": "40",
+                "synonyms": ["forty", "route forty"]
+              }
+            },
+            {
+              "name": {
+                "value": "41",
+                "synonyms": ["forty one", "route forty one"]
+              }
+            },
+            {
+              "name": {
+                "value": "42",
+                "synonyms": ["forty two", "route forty two"]
+              }
+            },
+            {
+              "name": {
+                "value": "43",
+                "synonyms": ["forty three", "route forty three"]
+              }
+            },
+            {
+              "name": {
+                "value": "50",
+                "synonyms": ["fifty", "route fifty"]
+              }
+            },
+            {
+              "name": {
+                "value": "51",
+                "synonyms": ["fifty one", "route fifty one"]
+              }
+            },
+            {
+              "name": {
+                "value": "52",
+                "synonyms": ["fifty two", "route fifty two"]
+              }
+            },
+            {
+              "name": {
+                "value": "60",
+                "synonyms": ["sixty", "route sixty"]
+              }
+            },
+            {
+              "name": {
+                "value": "basketball shuttle",
+                "synonyms": ["red terror", "game day shuttle"]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

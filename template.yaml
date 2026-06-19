@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: NC State Wolfline Alexa custom skill
+
+Parameters:
+  AlexaSkillId:
+    Type: String
+    Default: ""
+    Description: Alexa skill ID. Leave empty for initial deployment, then set it before production.
+
+Globals:
+  Function:
+    Runtime: nodejs24.x
+    Architectures:
+      - arm64
+    MemorySize: 256
+    Timeout: 8
+    Tracing: Active
+
+Resources:
+  WolflineSkillFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src/index.handler
+      Description: Answers Alexa requests using live NC State Wolfline Passio GO data.
+      Environment:
+        Variables:
+          ALEXA_SKILL_ID: !Ref AlexaSkillId
+          PASSIO_SYSTEM_ID: "3827"
+          PASSIO_BASE_URL: https://passiogo.com
+          CACHE_TTL_MS: "300000"
+      Events:
+        AlexaSkillEvent:
+          Type: AlexaSkill
+          Properties:
+            SkillId: !If
+              - HasAlexaSkillId
+              - !Ref AlexaSkillId
+              - !Ref AWS::NoValue
+
+Conditions:
+  HasAlexaSkillId: !Not [!Equals [!Ref AlexaSkillId, ""]]
+
+Outputs:
+  WolflineSkillFunctionArn:
+    Description: Paste this ARN into the Alexa Developer Console endpoint.
+    Value: !GetAtt WolflineSkillFunction.Arn
+

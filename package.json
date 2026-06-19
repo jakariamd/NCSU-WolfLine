@@ -1,0 +1,18 @@
+{
+  "name": "ncsu-wolfline-alexa-skill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Alexa skill for NC State Wolfline routes, stops, live arrivals, and service alerts.",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js && node --check src/passio-client.js && node --check src/transit-service.js",
+    "package:lambda": "npm ci --omit=dev && zip -r wolfline-skill.zip src node_modules package.json"
+  },
+  "dependencies": {
+    "ask-sdk-core": "2.14.0"
+  }
+}
